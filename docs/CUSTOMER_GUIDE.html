@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Analog Sun-Tracker — Customer Wiring & User Guide (ZAN Tech)</title>
+<style>
+  :root {
+    --navy: #0f172a;
+    --blue: #0284c7;
+    --blue-light: #e0f2fe;
+    --slate: #475569;
+    --border: #cbd5e1;
+    --bg: #f8fafc;
+    --red: #dc2626;
+    --green: #16a34a;
+    --orange: #ea580c;
+    --purple: #7e22ce;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--navy);
+    background: #eef2f6;
+    margin: 0;
+    padding: 28px 16px;
+    line-height: 1.55;
+  }
+  .page {
+    max-width: 1060px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    color: #fff;
+    padding: 32px 38px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: 0.2px; }
+  .hero p { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .badge {
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .content { padding: 30px 38px 40px; }
+  h2 {
+    font-size: 19px;
+    margin: 30px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--blue-light);
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .num {
+    background: var(--blue);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  h3 { font-size: 15px; margin: 18px 0 8px; color: #0369a1; }
+  p { margin: 0 0 12px; color: #334155; font-size: 14px; }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 14px;
+    margin: 14px 0 22px;
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .card .title { font-weight: 700; font-size: 13.5px; color: var(--navy); margin-bottom: 6px; }
+  .card .body { font-size: 12.8px; color: var(--slate); }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .p-red { background: #fee2e2; color: #991b1b; }
+  .p-dark { background: #e2e8f0; color: #1e293b; }
+  .p-orange { background: #ffedd5; color: #9a3412; }
+  .p-indigo { background: #e0e7ff; color: #3730a3; }
+  .p-green { background: #dcfce7; color: #166534; }
+  .p-purple { background: #f3e8ff; color: #6b21a8; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 20px;
+    font-size: 13.3px;
+  }
+  th {
+    background: #0f172a;
+    color: #fff;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+  }
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.2px;
+    color: #0f172a;
+    font-weight: 600;
+  }
+  .callout {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 13px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0 20px;
+    font-size: 13.5px;
+    color: #78350f;
+  }
+  .callout-blue {
+    background: #f0f9ff;
+    border-left: 4px solid var(--blue);
+    padding: 13px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0 20px;
+    font-size: 13.5px;
+    color: #0c4a6e;
+  }
+  .diagram-wrap {
+    margin: 16px 0 24px;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .checklist li { margin-bottom: 8px; font-size: 13.8px; color: #1e293b; }
+  .footer {
+    background: #f1f5f9;
+    padding: 18px 38px;
+    font-size: 12.5px;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .print-btn {
+    background: #ffffff;
+    color: var(--navy);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; max-width: 100%; }
+    .print-btn { display: none; }
+    h2 { page-break-after: avoid; }
+    table, .diagram-wrap, .card { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <div>
+      <h1>Analog Sun-Tracker (No Microcontroller)</h1>
+      <p>Customer Wiring Manual, Pinout Reference, Testing Checklist &amp; Troubleshooting Guide</p>
+    </div>
+    <div>
+      <span class="badge">ZAN Tech Verified Design</span>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="grid-4">
+      <div class="card">
+        <div class="title">Power Supply</div>
+        <div class="body"><code>2× 3.7V</code> Li-ion (7.4V–8.4V) regulated to stable <code>5.0V</code> via <code>LM7805</code>.</div>
+      </div>
+      <div class="card">
+        <div class="title">Core Logic (No MCU)</div>
+        <div class="body"><code>LM393</code> Dual Window Comparator with <code>2.06V–3.04V</code> Dead-Band &amp; RC flicker filter.</div>
+      </div>
+      <div class="card">
+        <div class="title">Motor &amp; Driver</div>
+        <div class="body">Dual <code>5V Active-LOW</code> Relays (H-Bridge) + <code>3× 1N4007</code> speed control + Yellow BO Motor.</div>
+      </div>
+      <div class="card">
+        <div class="title">Safety End-Stops</div>
+        <div class="body">Dual <code>LXW-16</code> Limit Switches (<code>NC</code> mode) stop travel cleanly at both ends.</div>
+      </div>
+    </div>
+
+    <h2><span class="num">1</span> Complete Color-Coded Wiring Diagram</h2>
+    <p>Follow the wire colors carefully: <span class="pill p-red">+5V Power</span> <span class="pill p-dark">GND (0V)</span> <span class="pill p-orange">Sensor / V_motor</span> <span class="pill p-indigo">Threshold H &amp; L</span> <span class="pill p-green">LM393 Outputs</span> <span class="pill p-purple">Limit Switches</span></p>
+    <div class="diagram-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid #cbd5e1;" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e5ebf3" stroke-width="0.8"/>
+    </pattern>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid #cbd5e1;" fill="#f8fafc"/>
+  <rect style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid #cbd5e1;" fill="url(#grid)"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="18" width="1392" height="74" rx="12" fill="#0f172a" filter="url(#shadow)"/>
+  <text x="50" y="50" fill="#ffffff" font-size="22" font-weight="700" letter-spacing="0.4">ANALOG SUN-TRACKER — VERIFIED WIRING &amp; PINOUT DIAGRAM</text>
+  <text x="50" y="75" fill="#94a3b8" font-size="13.5" font-weight="500">No Microcontroller • 2S Li-ion (7.4V) → LM7805 (5V) • LM393 Window Comparator • Dual 5V Active-LOW Relays • LXW-16 Limit Switches • Yellow BO Motor</text>
+  <rect x="1220" y="34" width="174" height="40" rx="8" fill="#0284c7"/>
+  <text x="1307" y="59" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">ZAN TECH VERIFIED</text>
+
+  <!-- Section Labels -->
+  <rect x="30" y="106" width="295" height="24" rx="5" fill="#fee2e2"/>
+  <text x="177" y="122" fill="#991b1b" font-size="12" font-weight="700" text-anchor="middle">1. POWER STAGE (7.4V → 5.0V)</text>
+
+  <rect x="345" y="106" width="265" height="24" rx="5" fill="#fef3c7"/>
+  <text x="477" y="122" fill="#92400e" font-size="12" font-weight="700" text-anchor="middle">2. DUAL LDR + RC FILTER</text>
+
+  <rect x="625" y="106" width="110" height="24" rx="5" fill="#e0e7ff"/>
+  <text x="680" y="122" fill="#3730a3" font-size="12" font-weight="700" text-anchor="middle">3. DEAD-BAND</text>
+
+  <rect x="750" y="106" width="150" height="24" rx="5" fill="#dcfce7"/>
+  <text x="825" y="122" fill="#166534" font-size="12" font-weight="700" text-anchor="middle">4. LM393 IC</text>
+
+  <rect x="915" y="106" width="125" height="24" rx="5" fill="#f3e8ff"/>
+  <text x="977" y="122" fill="#6b21a8" font-size="12" font-weight="700" text-anchor="middle">5. LIMIT SW (NC)</text>
+
+  <rect x="1055" y="106" width="355" height="24" rx="5" fill="#e0f2fe"/>
+  <text x="1232" y="122" fill="#075985" font-size="12" font-weight="700" text-anchor="middle">6. RELAY H-BRIDGE + SPEED CONTROL + MOTOR</text>
+
+  <!-- ==================== MAIN POWER RAILS ==================== -->
+  <!-- +5V Red Rail -->
+  <line x1="290" y1="160" x2="1120" y2="160" stroke="#dc2626" stroke-width="3.5"/>
+  <rect x="300" y="144" width="66" height="18" rx="4" fill="#dc2626"/>
+  <text x="333" y="157" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">+5V RAIL</text>
+
+  <!-- GND Rail (Blue/Slate) -->
+  <line x1="65" y1="620" x2="1285" y2="620" stroke="#1e293b" stroke-width="3.5"/>
+  <rect x="65" y="626" width="90" height="18" rx="4" fill="#1e293b"/>
+  <text x="110" y="639" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">GND / 0V RAIL</text>
+
+  <!-- ==================== ZONE 1: POWER SUPPLY ==================== -->
+  <!-- 2S Battery Pack -->
+  <rect x="38" y="255" width="76" height="125" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="62" y="246" width="28" height="9" rx="2" fill="#dc2626"/>
+  <text x="76" y="285" fill="#dc2626" font-size="14" font-weight="800" text-anchor="middle">+</text>
+  <text x="76" y="308" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">2× 3.7V</text>
+  <text x="76" y="324" fill="#475569" font-size="11" text-anchor="middle">Li-ion (2S)</text>
+  <text x="76" y="340" fill="#dc2626" font-size="11" font-weight="700" text-anchor="middle">7.4V–8.4V</text>
+  <text x="76" y="370" fill="#1e293b" font-size="16" font-weight="800" text-anchor="middle">−</text>
+
+  <!-- Battery - to GND -->
+  <line x1="76" y1="380" x2="76" y2="620" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="76" cy="620" r="4" fill="#1e293b"/>
+
+  <!-- Battery + to Switch to LM7805 IN -->
+  <polyline points="76,246 76,210 100,210" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+  <!-- ON/OFF Switch -->
+  <circle cx="104" cy="210" r="3.5" fill="#b91c1c"/>
+  <line x1="107" y1="208" x2="136" y2="196" stroke="#b91c1c" stroke-width="2.5"/>
+  <circle cx="140" cy="210" r="3.5" fill="#b91c1c"/>
+  <text x="122" y="188" fill="#7f1d1d" font-size="10.5" font-weight="700" text-anchor="middle">ON/OFF</text>
+  <line x1="143" y1="210" x2="188" y2="210" stroke="#b91c1c" stroke-width="2.5"/>
+
+  <!-- Input Cap 100uF -->
+  <line x1="162" y1="210" x2="162" y2="285" stroke="#b91c1c" stroke-width="2"/>
+  <circle cx="162" cy="210" r="3.5" fill="#b91c1c"/>
+  <rect x="144" y="285" width="36" height="44" rx="5" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="162" y="303" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">100µF</text>
+  <text x="162" y="317" fill="#bfdbfe" font-size="9" text-anchor="middle">25V</text>
+  <text x="174" y="280" fill="#dc2626" font-size="11" font-weight="700">+</text>
+  <line x1="162" y1="329" x2="162" y2="620" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="162" cy="620" r="4" fill="#1e293b"/>
+
+  <!-- LM7805 Block -->
+  <rect x="188" y="180" width="96" height="72" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="236" y="206" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">LM7805</text>
+  <text x="236" y="222" fill="#94a3b8" font-size="10" text-anchor="middle">5V Regulator</text>
+  <text x="193" y="244" fill="#fca5a5" font-size="8.5" font-weight="700">1:IN</text>
+  <text x="234" y="244" fill="#cbd5e1" font-size="8.5" font-weight="700" text-anchor="middle">2:GND</text>
+  <text x="279" y="244" fill="#86efac" font-size="8.5" font-weight="700" text-anchor="end">3:OUT</text>
+
+  <!-- LM7805 GND & OUT -->
+  <line x1="236" y1="252" x2="236" y2="620" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="236" cy="620" r="4" fill="#1e293b"/>
+  <polyline points="284,210 290,210 290,160" fill="none" stroke="#dc2626" stroke-width="3"/>
+  <circle cx="290" cy="160" r="4" fill="#dc2626"/>
+
+  <!-- Output Caps 470uF + 0.1uF -->
+  <line x1="305" y1="160" x2="305" y2="285" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="305" cy="160" r="3.5" fill="#dc2626"/>
+  <rect x="286" y="285" width="38" height="44" rx="5" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="305" y="303" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">470µF</text>
+  <text x="305" y="317" fill="#bfdbfe" font-size="9" text-anchor="middle">25V</text>
+  <text x="317" y="280" fill="#dc2626" font-size="11" font-weight="700">+</text>
+  <line x1="305" y1="329" x2="305" y2="620" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="305" cy="620" r="4" fill="#1e293b"/>
+
+  <!-- ==================== ZONE 2: DUAL LDR + NIGHT SAFETY + RC FILTER ==================== -->
+  <!-- Branch down from +5V -->
+  <line x1="400" y1="160" x2="400" y2="215" stroke="#dc2626" stroke-width="2.5"/>
+  <circle cx="400" cy="160" r="4" fill="#dc2626"/>
+  <line x1="400" y1="190" x2="465" y2="190" stroke="#dc2626" stroke-width="1.8"/>
+  <circle cx="400" cy="190" r="3" fill="#dc2626"/>
+  <line x1="465" y1="190" x2="465" y2="218" stroke="#dc2626" stroke-width="1.8"/>
+
+  <!-- LDR1 -->
+  <circle cx="400" cy="245" r="24" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2" filter="url(#shadow)"/>
+  <text x="400" y="243" fill="#854d0e" font-size="11" font-weight="800" text-anchor="middle">LDR1</text>
+  <text x="400" y="256" fill="#a16207" font-size="9" text-anchor="middle">(Side A)</text>
+  <!-- 100k parallel LDR1 -->
+  <rect x="448" y="218" width="34" height="54" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+  <text x="465" y="249" fill="#92400e" font-size="10" font-weight="700" text-anchor="middle">100kΩ</text>
+
+  <!-- Connect to Node M -->
+  <line x1="400" y1="269" x2="400" y2="415" stroke="#d97706" stroke-width="2.5"/>
+  <polyline points="465,272 465,305 400,305" fill="none" stroke="#d97706" stroke-width="1.8"/>
+  <circle cx="400" cy="305" r="3.5" fill="#d97706"/>
+
+  <!-- Opaque Fin indicator -->
+  <rect x="348" y="328" width="12" height="44" rx="2" fill="#0f172a"/>
+  <text x="354" y="384" fill="#334155" font-size="9" font-weight="700" text-anchor="middle">Black Fin</text>
+
+  <!-- Node M Label -->
+  <circle cx="400" cy="350" r="5" fill="#ea580c"/>
+  <rect x="408" y="328" width="24" height="17" rx="3" fill="#ea580c"/>
+  <text x="420" y="340" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle">M</text>
+
+  <!-- LDR2 + 100k parallel -->
+  <polyline points="400,395 465,395 465,418" fill="none" stroke="#d97706" stroke-width="1.8"/>
+  <circle cx="400" cy="395" r="3.5" fill="#d97706"/>
+  <circle cx="400" cy="445" r="24" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2" filter="url(#shadow)"/>
+  <text x="400" y="443" fill="#854d0e" font-size="11" font-weight="800" text-anchor="middle">LDR2</text>
+  <text x="400" y="456" fill="#a16207" font-size="9" text-anchor="middle">(Side B)</text>
+  <rect x="448" y="418" width="34" height="54" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+  <text x="465" y="449" fill="#92400e" font-size="10" font-weight="700" text-anchor="middle">100kΩ</text>
+
+  <!-- LDR2 & 100k to GND -->
+  <line x1="400" y1="469" x2="400" y2="620" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="400" cy="620" r="4" fill="#1e293b"/>
+  <polyline points="465,472 465,505 400,505" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+  <circle cx="400" cy="505" r="3.5" fill="#1e293b"/>
+
+  <!-- RC Filter: M -> 2.2k -> M_filt -> 47uF -> GND -->
+  <line x1="405" y1="350" x2="495" y2="350" stroke="#ea580c" stroke-width="2.5"/>
+  <rect x="495" y="337" width="54" height="26" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <text x="522" y="354" fill="#9a3412" font-size="11" font-weight="700" text-anchor="middle">2.2kΩ</text>
+  <line x1="549" y1="350" x2="585" y2="350" stroke="#ea580c" stroke-width="2.5"/>
+  <circle cx="585" cy="350" r="5" fill="#ea580c"/>
+  <rect x="556" y="321" width="54" height="18" rx="4" fill="#ea580c"/>
+  <text x="583" y="334" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle">M_filt</text>
+
+  <!-- 47uF Cap on M_filt -->
+  <line x1="585" y1="355" x2="585" y2="425" stroke="#ea580c" stroke-width="2"/>
+  <rect x="567" y="425" width="36" height="44" rx="5" fill="#0369a1" stroke="#0c4a6e" stroke-width="1.5"/>
+  <text x="585" y="443" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">47µF</text>
+  <text x="585" y="457" fill="#bae6fd" font-size="9" text-anchor="middle">Filter</text>
+  <text x="596" y="421" fill="#dc2626" font-size="11" font-weight="700">+</text>
+  <line x1="585" y1="469" x2="585" y2="620" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="585" cy="620" r="4" fill="#1e293b"/>
+
+  <!-- ==================== ZONE 3: DEAD-BAND THRESHOLD DIVIDER ==================== -->
+  <line x1="680" y1="160" x2="680" y2="200" stroke="#dc2626" stroke-width="2.5"/>
+  <circle cx="680" cy="160" r="4" fill="#dc2626"/>
+
+  <!-- R1 = 10k -->
+  <rect x="658" y="200" width="44" height="52" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="680" y="222" fill="#312e81" font-size="10" font-weight="700" text-anchor="middle">R1</text>
+  <text x="680" y="238" fill="#4f46e5" font-size="10.5" font-weight="800" text-anchor="middle">10kΩ</text>
+
+  <!-- Node H -->
+  <line x1="680" y1="252" x2="680" y2="315" stroke="#4f46e5" stroke-width="2.5"/>
+  <circle cx="680" cy="285" r="5" fill="#4f46e5"/>
+  <rect x="624" y="274" width="50" height="22" rx="4" fill="#4f46e5"/>
+  <text x="649" y="289" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">H≈3.0V</text>
+
+  <!-- R2 = 4.7k -->
+  <rect x="658" y="315" width="44" height="56" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="680" y="338" fill="#312e81" font-size="10" font-weight="700" text-anchor="middle">R2</text>
+  <text x="680" y="354" fill="#4f46e5" font-size="10.5" font-weight="800" text-anchor="middle">4.7kΩ</text>
+
+  <!-- Node L -->
+  <line x1="680" y1="371" x2="680" y2="475" stroke="#4f46e5" stroke-width="2.5"/>
+  <circle cx="680" cy="445" r="5" fill="#4f46e5"/>
+  <rect x="624" y="434" width="50" height="22" rx="4" fill="#4f46e5"/>
+  <text x="649" y="449" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">L≈2.1V</text>
+
+  <!-- R3 = 10k -->
+  <rect x="658" y="475" width="44" height="52" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="680" y="497" fill="#312e81" font-size="10" font-weight="700" text-anchor="middle">R3</text>
+  <text x="680" y="513" fill="#4f46e5" font-size="10.5" font-weight="800" text-anchor="middle">10kΩ</text>
+  <line x1="680" y1="527" x2="680" y2="620" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="680" cy="620" r="4" fill="#1e293b"/>
+
+  <!-- ==================== ROUTING TO LM393 ==================== -->
+  <!-- H -> LM393 Pin 3 (IN1+) -->
+  <line x1="685" y1="285" x2="770" y2="285" stroke="#4f46e5" stroke-width="2.3"/>
+  <!-- L -> LM393 Pin 6 (IN2-) -->
+  <line x1="685" y1="445" x2="770" y2="445" stroke="#4f46e5" stroke-width="2.3"/>
+  <!-- M_filt -> LM393 Pin 2 (IN1-) AND Pin 5 (IN2+) -->
+  <polyline points="590,350 618,350 618,395 732,395 732,330 770,330" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+  <line x1="732" y1="395" x2="770" y2="395" stroke="#ea580c" stroke-width="2.5"/>
+  <circle cx="732" cy="395" r="4" fill="#ea580c"/>
+
+  <!-- ==================== ZONE 4: LM393 IC ==================== -->
+  <!-- Pin 8 (+5V) + 0.1uF Cap -->
+  <line x1="830" y1="160" x2="830" y2="235" stroke="#dc2626" stroke-width="2.5"/>
+  <circle cx="830" cy="160" r="4" fill="#dc2626"/>
+  <!-- 0.1uF Decoupling cap near Pin 8 -->
+  <polyline points="830,192 908,192 908,205" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+  <circle cx="830" cy="192" r="3" fill="#dc2626"/>
+  <rect x="889" y="205" width="38" height="20" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <text x="908" y="219" fill="#78350f" font-size="9.5" font-weight="700" text-anchor="middle">0.1µF</text>
+  <line x1="908" y1="225" x2="908" y2="620" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <circle cx="908" cy="620" r="3.5" fill="#1e293b"/>
+
+  <!-- LM393 Main IC Body -->
+  <rect x="770" y="216" width="120" height="279" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2.5" filter="url(#shadow)"/>
+  <path d="M 818 216 A 12 12 0 0 0 842 216" fill="#475569"/>
+  <text x="830" y="233" fill="#fca5a5" font-size="9.5" font-weight="700" text-anchor="middle">Pin 8 (VCC)</text>
+  <text x="830" y="253" fill="#ffffff" font-size="16" font-weight="800" text-anchor="middle">LM393</text>
+  <text x="830" y="267" fill="#94a3b8" font-size="9.5" text-anchor="middle">Dual Comparator</text>
+
+  <!-- Pin 4 Label -->
+  <text x="830" y="486" fill="#cbd5e1" font-size="10" font-weight="700" text-anchor="middle">Pin 4 (GND)</text>
+  <line x1="830" y1="495" x2="830" y2="620" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="830" cy="620" r="4" fill="#1e293b"/>
+
+  <!-- Comparator 1 Divider inside IC -->
+  <line x1="782" y1="365" x2="878" y2="365" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Left Input Pin Badges -->
+  <circle cx="770" cy="285" r="10" fill="#4f46e5" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="770" y="289" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">3</text>
+  <text x="786" y="289" fill="#c7d2fe" font-size="10.5" font-weight="700">IN1(+)</text>
+
+  <circle cx="770" cy="330" r="10" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="770" y="334" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">2</text>
+  <text x="786" y="334" fill="#fed7aa" font-size="10.5" font-weight="700">IN1(−)</text>
+
+  <circle cx="770" cy="395" r="10" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="770" y="399" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">5</text>
+  <text x="786" y="399" fill="#fed7aa" font-size="10.5" font-weight="700">IN2(+)</text>
+
+  <circle cx="770" cy="445" r="10" fill="#4f46e5" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="770" y="449" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">6</text>
+  <text x="786" y="449" fill="#c7d2fe" font-size="10.5" font-weight="700">IN2(−)</text>
+
+  <!-- Right Output Pin Badges -->
+  <circle cx="890" cy="308" r="10" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="890" y="312" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">1</text>
+  <text x="875" y="312" fill="#bbf7d0" font-size="10.5" font-weight="700" text-anchor="end">OUT1</text>
+
+  <circle cx="890" cy="420" r="10" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="890" y="424" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">7</text>
+  <text x="875" y="424" fill="#bbf7d0" font-size="10.5" font-weight="700" text-anchor="end">OUT2</text>
+
+  <!-- ==================== ZONE 5: LIMIT SWITCHES (LXW-16) ==================== -->
+  <!-- LS1 -->
+  <line x1="900" y1="308" x2="930" y2="308" stroke="#16a34a" stroke-width="2.5"/>
+  <rect x="930" y="275" width="98" height="66" rx="8" fill="#ffffff" stroke="#7e22ce" stroke-width="2.2" filter="url(#shadow)"/>
+  <text x="979" y="294" fill="#6b21a8" font-size="11.5" font-weight="800" text-anchor="middle">LS1 (LXW-16)</text>
+  <text x="936" y="312" fill="#0f172a" font-size="10" font-weight="700">1:COM</text>
+  <text x="1022" y="312" fill="#0f172a" font-size="10" font-weight="700" text-anchor="end">2:NC</text>
+  <line x1="969" y1="308" x2="994" y2="308" stroke="#7e22ce" stroke-width="2"/>
+  <text x="979" y="332" fill="#94a3b8" font-size="9.5" text-anchor="middle">3:NO (Unused)</text>
+  <line x1="1028" y1="308" x2="1075" y2="308" stroke="#16a34a" stroke-width="2.5"/>
+
+  <!-- LS2 -->
+  <line x1="900" y1="420" x2="930" y2="420" stroke="#16a34a" stroke-width="2.5"/>
+  <rect x="930" y="387" width="98" height="66" rx="8" fill="#ffffff" stroke="#7e22ce" stroke-width="2.2" filter="url(#shadow)"/>
+  <text x="979" y="406" fill="#6b21a8" font-size="11.5" font-weight="800" text-anchor="middle">LS2 (LXW-16)</text>
+  <text x="936" y="424" fill="#0f172a" font-size="10" font-weight="700">1:COM</text>
+  <text x="1022" y="424" fill="#0f172a" font-size="10" font-weight="700" text-anchor="end">2:NC</text>
+  <line x1="969" y1="420" x2="994" y2="420" stroke="#7e22ce" stroke-width="2"/>
+  <text x="979" y="444" fill="#94a3b8" font-size="9.5" text-anchor="middle">3:NO (Unused)</text>
+  <line x1="1028" y1="420" x2="1075" y2="420" stroke="#16a34a" stroke-width="2.5"/>
+
+  <!-- ==================== ZONE 6: SPEED DIODES + RELAY H-BRIDGE + MOTOR ==================== -->
+  <!-- 3x 1N4007 Series Speed Control -->
+  <line x1="1120" y1="160" x2="1145" y2="160" stroke="#dc2626" stroke-width="2.5"/>
+  <circle cx="1120" cy="160" r="4" fill="#dc2626"/>
+  <!-- Diode 1 -->
+  <rect x="1145" y="149" width="28" height="22" rx="3" fill="#1e293b"/>
+  <rect x="1167" y="149" width="5" height="22" fill="#e2e8f0"/>
+  <line x1="1173" y1="160" x2="1185" y2="160" stroke="#ea580c" stroke-width="2.5"/>
+  <!-- Diode 2 -->
+  <rect x="1185" y="149" width="28" height="22" rx="3" fill="#1e293b"/>
+  <rect x="1207" y="149" width="5" height="22" fill="#e2e8f0"/>
+  <line x1="1213" y1="160" x2="1225" y2="160" stroke="#ea580c" stroke-width="2.5"/>
+  <!-- Diode 3 -->
+  <rect x="1225" y="149" width="28" height="22" rx="3" fill="#1e293b"/>
+  <rect x="1247" y="149" width="5" height="22" fill="#e2e8f0"/>
+  <text x="1199" y="143" fill="#9a3412" font-size="10.5" font-weight="700" text-anchor="middle">3× 1N4007 (Silver Band →)</text>
+
+  <!-- V_motor bus -->
+  <polyline points="1253,160 1285,160 1285,428 1225,428" fill="none" stroke="#ea580c" stroke-width="3"/>
+  <line x1="1285" y1="278" x2="1225" y2="278" stroke="#ea580c" stroke-width="3"/>
+  <circle cx="1285" cy="278" r="4.5" fill="#ea580c"/>
+  <rect x="1292" y="149" width="112" height="22" rx="5" fill="#ea580c"/>
+  <text x="1348" y="164" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">V_motor ≈ 3.0V</text>
+
+  <!-- Relay 1 Module -->
+  <rect x="1075" y="250" width="150" height="106" rx="10" fill="#0284c7" stroke="#0369a1" stroke-width="2.2" filter="url(#shadow)"/>
+  <text x="1150" y="270" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">RELAY 1 (5V)</text>
+  <text x="1150" y="284" fill="#bae6fd" font-size="9.5" text-anchor="middle">SRD-05VDC (Active-LOW)</text>
+  <!-- Left control pins -->
+  <text x="1083" y="294" fill="#fecaca" font-size="10" font-weight="700">VCC</text>
+  <text x="1083" y="312" fill="#bbf7d0" font-size="10" font-weight="700">IN</text>
+  <text x="1083" y="334" fill="#e2e8f0" font-size="10" font-weight="700">GND</text>
+  <!-- Right screw terminals -->
+  <text x="1217" y="282" fill="#fed7aa" font-size="10" font-weight="800" text-anchor="end">NO (常开)</text>
+  <text x="1217" y="312" fill="#fef08a" font-size="10" font-weight="800" text-anchor="end">COM (公共端)</text>
+  <text x="1217" y="342" fill="#e2e8f0" font-size="10" font-weight="800" text-anchor="end">NC (常闭)</text>
+
+  <!-- Relay 1 VCC & GND -->
+  <polyline points="1075,290 1058,290 1058,160" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <circle cx="1058" cy="160" r="4" fill="#dc2626"/>
+  <polyline points="1075,330 1046,330 1046,620" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <circle cx="1046" cy="620" r="4" fill="#1e293b"/>
+
+  <!-- Relay 2 Module -->
+  <rect x="1075" y="382" width="150" height="124" rx="10" fill="#0284c7" stroke="#0369a1" stroke-width="2.2" filter="url(#shadow)"/>
+  <text x="1150" y="400" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">RELAY 2 (5V)</text>
+  <text x="1150" y="413" fill="#bae6fd" font-size="9.5" text-anchor="middle">SRD-05VDC (Active-LOW)</text>
+  <!-- Left control pins -->
+  <text x="1083" y="427" fill="#bbf7d0" font-size="10" font-weight="700">IN</text>
+  <text x="1083" y="454" fill="#fecaca" font-size="10" font-weight="700">VCC</text>
+  <text x="1083" y="484" fill="#e2e8f0" font-size="10" font-weight="700">GND</text>
+  <!-- Right screw terminals -->
+  <text x="1217" y="432" fill="#fed7aa" font-size="10" font-weight="800" text-anchor="end">NO (常开)</text>
+  <text x="1217" y="462" fill="#fef08a" font-size="10" font-weight="800" text-anchor="end">COM (公共端)</text>
+  <text x="1217" y="492" fill="#e2e8f0" font-size="10" font-weight="800" text-anchor="end">NC (常闭)</text>
+
+  <!-- Relay 2 VCC & GND -->
+  <polyline points="1075,450 1058,450 1058,290" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <circle cx="1058" cy="290" r="3.5" fill="#dc2626"/>
+  <polyline points="1075,480 1046,480" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <circle cx="1046" cy="480" r="3.5" fill="#1e293b"/>
+
+  <!-- Relay 1 & 2 NC to GND Rail -->
+  <polyline points="1225,338 1255,338 1255,620" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="1255" cy="620" r="4" fill="#1e293b"/>
+  <line x1="1225" y1="488" x2="1255" y2="488" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="1255" cy="488" r="4" fill="#1e293b"/>
+
+  <!-- Relay COMs to Yellow BO Motor -->
+  <polyline points="1225,308 1350,308 1350,348" fill="none" stroke="#ca8a04" stroke-width="3.2"/>
+  <polyline points="1225,458 1350,458 1350,428" fill="none" stroke="#ca8a04" stroke-width="3.2"/>
+
+  <!-- Yellow BO Gear Motor -->
+  <rect x="1302" y="348" width="96" height="80" rx="14" fill="#facc15" stroke="#a16207" stroke-width="3" filter="url(#shadow)"/>
+  <circle cx="1350" cy="380" r="18" fill="#fef9c3" stroke="#854d0e" stroke-width="2"/>
+  <text x="1350" y="386" fill="#854d0e" font-size="16" font-weight="900" text-anchor="middle">M</text>
+  <text x="1350" y="416" fill="#713f12" font-size="10.5" font-weight="800" text-anchor="middle">BO GEAR MOTOR</text>
+
+  <!-- ==================== BOTTOM INFO CARDS ==================== -->
+  <!-- Card 1: Quick Physical Pinouts -->
+  <rect x="30" y="665" width="445" height="250" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="30" y="665" width="445" height="34" rx="12" fill="#0f172a"/>
+  <rect x="30" y="685" width="445" height="14" fill="#0f172a"/>
+  <text x="48" y="687" fill="#ffffff" font-size="13" font-weight="700">PHYSICAL PINOUT QUICK-CHECK</text>
+
+  <text x="48" y="722" fill="#0f172a" font-size="12" font-weight="700">1. LM7805 (Text facing you, legs down):</text>
+  <text x="64" y="740" fill="#475569" font-size="11.5">Left = Pin 1 (IN +7.4V) • Middle = Pin 2 (GND) • Right = Pin 3 (OUT +5V)</text>
+
+  <text x="48" y="768" fill="#0f172a" font-size="12" font-weight="700">2. LM393 (Notch at TOP, counter-clockwise):</text>
+  <text x="64" y="786" fill="#475569" font-size="11.5">Left: 1(OUT1), 2(IN1−), 3(IN1+), 4(GND)  |  Right: 8(+5V), 7(OUT2), 6(IN2−), 5(IN2+)</text>
+
+  <text x="48" y="814" fill="#0f172a" font-size="12" font-weight="700">3. LXW-16 Limit Switch (ZHONG SHUN label facing you):</text>
+  <text x="64" y="832" fill="#475569" font-size="11.2">Bottom = 1 (COM) • Upper-side = 2 (NC) • Lower-side = 3 (NO, Unused)</text>
+
+  <text x="48" y="860" fill="#0f172a" font-size="12" font-weight="700">4. Blue Relay Screw Terminals &amp; 1N4007 Polarity:</text>
+  <text x="64" y="878" fill="#475569" font-size="11.5">Screws (facing down): Left 常开 = NO • Middle 公共端 = COM • Right 常闭 = NC</text>
+  <text x="64" y="896" fill="#475569" font-size="11.5">1N4007 Diodes: All 3 silver bands point toward V_motor (away from +5V).</text>
+
+  <!-- Card 2: Operating Truth Table -->
+  <rect x="495" y="665" width="465" height="250" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="495" y="665" width="465" height="34" rx="12" fill="#0284c7"/>
+  <rect x="495" y="685" width="465" height="14" fill="#0284c7"/>
+  <text x="513" y="687" fill="#ffffff" font-size="13" font-weight="700">OPERATING LOGIC (ACTIVE-LOW RELAYS • H=3.04V, L=2.06V)</text>
+
+  <!-- Table headers -->
+  <rect x="510" y="710" width="435" height="26" rx="4" fill="#f1f5f9"/>
+  <text x="520" y="727" fill="#334155" font-size="11" font-weight="700">Light Condition</text>
+  <text x="660" y="727" fill="#334155" font-size="11" font-weight="700">M_filt</text>
+  <text x="735" y="727" fill="#334155" font-size="11" font-weight="700">Relays</text>
+  <text x="845" y="727" fill="#334155" font-size="11" font-weight="700">BO Motor</text>
+
+  <text x="520" y="756" fill="#0f172a" font-size="11.5">Balanced / Dark</text>
+  <text x="660" y="756" fill="#475569" font-size="11.5">2.1V – 3.0V</text>
+  <text x="735" y="756" fill="#64748b" font-size="11.5">Both OFF</text>
+  <text x="845" y="756" fill="#475569" font-size="11.5" font-weight="700">STOP (Braked)</text>
+  <line x1="510" y1="768" x2="945" y2="768" stroke="#e2e8f0"/>
+
+  <text x="520" y="790" fill="#0f172a" font-size="11.5">Flashlight on LDR1</text>
+  <text x="660" y="790" fill="#dc2626" font-size="11.5" font-weight="700">&gt; 3.04V</text>
+  <text x="735" y="790" fill="#16a34a" font-size="11.5" font-weight="700">Relay 1 ON</text>
+  <text x="845" y="790" fill="#16a34a" font-size="11.5" font-weight="700">FORWARD</text>
+  <line x1="510" y1="802" x2="945" y2="802" stroke="#e2e8f0"/>
+
+  <text x="520" y="824" fill="#0f172a" font-size="11.5">Flashlight on LDR2</text>
+  <text x="660" y="824" fill="#2563eb" font-size="11.5" font-weight="700">&lt; 2.06V</text>
+  <text x="735" y="824" fill="#2563eb" font-size="11.5" font-weight="700">Relay 2 ON</text>
+  <text x="845" y="824" fill="#2563eb" font-size="11.5" font-weight="700">REVERSE</text>
+  <line x1="510" y1="836" x2="945" y2="836" stroke="#e2e8f0"/>
+
+  <text x="520" y="858" fill="#0f172a" font-size="11.5">LS1 or LS2 Pressed</text>
+  <text x="660" y="858" fill="#7e22ce" font-size="11.5">Any</text>
+  <text x="735" y="858" fill="#7e22ce" font-size="11.5" font-weight="700">That Relay OFF</text>
+  <text x="845" y="858" fill="#dc2626" font-size="11.5" font-weight="700">END-STOP</text>
+
+  <text x="515" y="896" fill="#64748b" font-size="10.5" font-style="italic">* If tracker rotates away from the light, simply swap the two BO Motor wires at COM.</text>
+
+  <!-- Card 3: Verified Voltages & Tuning -->
+  <rect x="980" y="665" width="430" height="250" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="980" y="665" width="430" height="34" rx="12" fill="#166534"/>
+  <rect x="980" y="685" width="430" height="14" fill="#166534"/>
+  <text x="998" y="687" fill="#ffffff" font-size="13" font-weight="700">BENCH-TESTED VOLTAGES &amp; QUICK TUNING</text>
+
+  <text x="998" y="722" fill="#0f172a" font-size="12" font-weight="700">Expected Multimeter Readings (Black probe on GND):</text>
+  <text x="1010" y="742" fill="#334155" font-size="11.5">• Battery Pack (2S): 7.2V – 8.4V  |  LM7805 OUT: 4.95V – 5.10V</text>
+  <text x="1010" y="761" fill="#334155" font-size="11.5">• High Threshold (H): ≈ 3.04V     |  Low Threshold (L): ≈ 2.06V</text>
+  <text x="1010" y="780" fill="#334155" font-size="11.5">• Ambient M_filt: 2.15V – 2.95V (must stay between L and H)</text>
+  <text x="1010" y="799" fill="#334155" font-size="11.5">• Flashlight on LDR1: &gt; 3.5V      |  Flashlight on LDR2: &lt; 1.5V</text>
+
+  <text x="998" y="828" fill="#0f172a" font-size="12" font-weight="700">Easy Field Tuning:</text>
+  <text x="1010" y="848" fill="#334155" font-size="11.5">• Motor too slow / weak? Remove 1 diode (use 2× 1N4007 ≈ 3.7V)</text>
+  <text x="1010" y="867" fill="#334155" font-size="11.5">• Motor too fast / overshoots? Add 4th 1N4007 (≈ 2.3V)</text>
+  <text x="1010" y="886" fill="#334155" font-size="11.5">• False trigger in bright room? Increase R2 from 4.7kΩ to 5.6kΩ–6.8kΩ</text>
+  <text x="1010" y="904" fill="#b91c1c" font-size="11" font-weight="700">• Always recharge 2S Li-ion batteries if input drops below 7.0V.</text>
+</svg>
+
+
+
+
+    </div>
+
+    <h2><span class="num">2</span> How to Identify Component Pins (Before Connecting)</h2>
+    <div class="grid-4">
+      <div class="card">
+        <div class="title">LM7805 (Text Facing You)</div>
+        <div class="body">
+          • <strong>Left (Pin 1):</strong> <code>IN</code> (+7.4V–8.4V)<br/>
+          • <strong>Middle (Pin 2):</strong> <code>GND</code><br/>
+          • <strong>Right (Pin 3):</strong> <code>OUT</code> (+5.0V)
+        </div>
+      </div>
+      <div class="card">
+        <div class="title">LM393 IC (Notch at TOP)</div>
+        <div class="body">
+          • <strong>Left (Top→Bot):</strong> 1(OUT1), 2(IN1−), 3(IN1+), 4(GND)<br/>
+          • <strong>Right (Top→Bot):</strong> 8(+5V), 7(OUT2), 6(IN2−), 5(IN2+)
+        </div>
+      </div>
+      <div class="card">
+        <div class="title">LXW-16 Limit Switch</div>
+        <div class="body">
+          Hold <code>ZHONG SHUN</code> facing you:<br/>
+          • <strong>Bottom tab:</strong> <code>1 (COM)</code><br/>
+          • <strong>Upper side tab:</strong> <code>2 (NC)</code><br/>
+          • <strong>Lower side tab:</strong> <code>3 (NO)</code> — Unused
+        </div>
+      </div>
+      <div class="card">
+        <div class="title">5V Blue Relay Terminals</div>
+        <div class="body">
+          Hold 3 blue screws facing down:<br/>
+          • <strong>Left (常开):</strong> <code>NO</code><br/>
+          • <strong>Middle (公共端):</strong> <code>COM</code><br/>
+          • <strong>Right (常闭):</strong> <code>NC</code>
+        </div>
+      </div>
+    </div>
+
+    <h2><span class="num">3</span> Step-by-Step Easy Connection Tables</h2>
+
+    <h3>Step A — Power Stage (2S Battery → LM7805 → +5V Rail)</h3>
+    <table>
+      <thead><tr><th>Component / Wire</th><th>Connect From</th><th>Connect To</th><th>Important Note</th></tr></thead>
+      <tbody>
+        <tr><td>2S Battery Pack (<code>7.4V–8.4V</code>)</td><td>Battery <code>(+)</code> → ON/OFF Switch</td><td><code>LM7805 Pin 1 (IN)</code></td><td>Keep battery charged above <code>7.2V</code></td></tr>
+        <tr><td>Battery Ground</td><td>Battery <code>(-)</code></td><td><code>LM7805 Pin 2 (GND)</code> &amp; <code>GND Rail</code></td><td>Common ground for entire circuit</td></tr>
+        <tr><td>Regulated Output</td><td><code>LM7805 Pin 3 (OUT)</code></td><td>Breadboard <code>+5V Rail</code></td><td>Must read <code>4.95V – 5.10V</code></td></tr>
+        <tr><td><code>100µF 25V</code> Capacitor</td><td>Long leg <code>(+)</code> → <code>Pin 1 (IN)</code></td><td>White stripe <code>(-)</code> → <code>GND Rail</code></td><td>Input stability capacitor</td></tr>
+        <tr><td><code>470µF 25V</code> Capacitor</td><td>Long leg <code>(+)</code> → <code>+5V Rail</code></td><td>White stripe <code>(-)</code> → <code>GND Rail</code></td><td>Absorbs motor startup current</td></tr>
+        <tr><td><code>0.1µF (104)</code> Ceramic Cap</td><td>Leg 1 → <code>LM393 Pin 8 (+5V)</code></td><td>Leg 2 → <code>LM393 Pin 4 (GND)</code></td><td>No polarity; noise filter</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Step B — Dual LDR Sensor, Night-Balance &amp; RC Filter (Nodes <code>M</code> &amp; <code>M_filt</code>)</h3>
+    <table>
+      <thead><tr><th>Component</th><th>End 1</th><th>End 2</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>LDR1</code> + <code>100kΩ</code> (parallel)</td><td><code>+5V Rail</code></td><td>Node <code>M</code></td><td>Side A light sensor + dark balance</td></tr>
+        <tr><td><code>LDR2</code> + <code>100kΩ</code> (parallel)</td><td>Node <code>M</code></td><td><code>GND Rail</code></td><td>Side B light sensor + dark balance</td></tr>
+        <tr><td><code>2.2kΩ</code> Resistor</td><td>Node <code>M</code></td><td>Node <code>M_filt</code></td><td>RC filter series resistor</td></tr>
+        <tr><td><code>47µF 25V</code> Capacitor</td><td>Long leg <code>(+)</code> → <code>M_filt</code></td><td>White stripe <code>(-)</code> → <code>GND</code></td><td>Smooths 100Hz room light flicker</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Step C — Dead-Band Threshold Divider (Nodes <code>H</code> &amp; <code>L</code>)</h3>
+    <table>
+      <thead><tr><th>Component</th><th>End 1</th><th>End 2</th><th>Verified Voltage (at 5.1V)</th></tr></thead>
+      <tbody>
+        <tr><td><code>R1 = 10kΩ</code></td><td><code>+5V Rail</code></td><td>Node <code>H</code></td><td><code>H ≈ 3.04V</code></td></tr>
+        <tr><td><code>R2 = 4.7kΩ</code></td><td>Node <code>H</code></td><td>Node <code>L</code></td><td>Dead-band width ≈ <code>0.98V</code></td></tr>
+        <tr><td><code>R3 = 10kΩ</code></td><td>Node <code>L</code></td><td><code>GND Rail</code></td><td><code>L ≈ 2.06V</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Step D — LM393 Comparator, LXW-16 Limit Switches &amp; Relay Control Pins</h3>
+    <table>
+      <thead><tr><th>LM393 Pin</th><th>Connects To</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>Pin 8</code> &amp; <code>Pin 4</code></td><td><code>+5V Rail</code> &amp; <code>GND Rail</code></td><td>IC Power Supply</td></tr>
+        <tr><td><code>Pin 3 (IN1+)</code></td><td>Node <code>H</code> (<code>≈3.04V</code>)</td><td>High threshold into Comparator 1</td></tr>
+        <tr><td><code>Pin 2 (IN1−)</code></td><td>Node <code>M_filt</code></td><td>Sensor voltage into Comparator 1</td></tr>
+        <tr><td><code>Pin 5 (IN2+)</code></td><td>Node <code>M_filt</code></td><td>Sensor voltage into Comparator 2</td></tr>
+        <tr><td><code>Pin 6 (IN2−)</code></td><td>Node <code>L</code> (<code>≈2.06V</code>)</td><td>Low threshold into Comparator 2</td></tr>
+        <tr><td><code>Pin 1 (OUT1)</code></td><td><code>LS1 (1 COM)</code> → <code>LS1 (2 NC)</code> → <code>Relay 1 IN</code></td><td>Turns ON Relay 1 when <code>M_filt &gt; H</code></td></tr>
+        <tr><td><code>Pin 7 (OUT2)</code></td><td><code>LS2 (1 COM)</code> → <code>LS2 (2 NC)</code> → <code>Relay 2 IN</code></td><td>Turns ON Relay 2 when <code>M_filt &lt; L</code></td></tr>
+        <tr><td>Relay 1 &amp; 2 Power</td><td>Both <code>VCC</code> → <code>+5V Rail</code>, Both <code>GND</code> → <code>GND Rail</code></td><td>Red Power LEDs light up when ON</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Step E — Diode Speed Control + Relay H-Bridge + Yellow BO Gear Motor</h3>
+    <table>
+      <thead><tr><th>Connection</th><th>From</th><th>To</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Speed-Drop Line (<code>V_motor</code>)</td><td><code>+5V Rail</code> → <code>3× 1N4007</code> in series</td><td>Node <code>V_motor</code> (<code>≈3.0V</code>)</td><td>All 3 <strong>silver bands</strong> point toward <code>V_motor</code></td></tr>
+        <tr><td>Relay 1 &amp; 2 <code>NO (常开)</code></td><td>Left screw on both relays</td><td>Node <code>V_motor</code></td><td>Supplies smooth ~3V to motor</td></tr>
+        <tr><td>Relay 1 &amp; 2 <code>NC (常闭)</code></td><td>Right screw on both relays</td><td><code>GND Rail</code></td><td>Brakes motor cleanly when both relays OFF</td></tr>
+        <tr><td>Relay 1 <code>COM (公共端)</code></td><td>Middle screw on Relay 1</td><td>Yellow BO Motor Wire A</td><td rowspan="2">If panel moves <em>away</em> from light, swap Wire A &amp; Wire B</td></tr>
+        <tr><td>Relay 2 <code>COM (公共端)</code></td><td>Middle screw on Relay 2</td><td>Yellow BO Motor Wire B</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-blue">
+      <strong>Mechanical Fin &amp; Demo Tip:</strong> Mount <code>LDR1</code> and <code>LDR2</code> 2–3 cm apart on the rotating panel with a <strong>4–5 cm tall black opaque fin</strong> standing vertically between them. When you shine a mobile flashlight from one side, the fin shadows the opposite LDR, rotating the panel toward the light until both LDRs receive equal brightness and the motor stops automatically!
+    </div>
+
+    <h2><span class="num">4</span> Final Verification Checklist (Before Presentation)</h2>
+    <ol class="checklist">
+      <li><strong>Power Check:</strong> Turn ON switch → <code>+5V</code> rail measures <code>4.95V–5.10V</code>, Red LEDs on both relays are ON, and <code>LM7805</code> feels cool.</li>
+      <li><strong>Dead-Band Check:</strong> Under normal room light, both relay Green LEDs are <strong>OFF</strong> and the motor is completely still.</li>
+      <li><strong>Flashlight Tracking Check:</strong> Shine phone flashlight on <code>LDR1</code> → Relay 1 clicks ON → panel turns toward <code>LDR1</code> and stops once facing the light. Repeat for <code>LDR2</code> → panel turns toward <code>LDR2</code>.</li>
+      <li><strong>End-Stop Check:</strong> Press <code>LS1</code> while moving in Direction A → motor stops instantly. While holding <code>LS1</code>, shine light on <code>LDR2</code> → motor still reverses smoothly!</li>
+    </ol>
+
+    <h2><span class="num">5</span> Quick Troubleshooting</h2>
+    <table>
+      <thead><tr><th>Problem</th><th>Cause</th><th>Solution</th></tr></thead>
+      <tbody>
+        <tr><td>Panel rotates <strong>away</strong> from flashlight</td><td>Motor polarity reversed</td><td>Swap the two BO Motor wires at Relay 1 <code>COM</code> and Relay 2 <code>COM</code>.</td></tr>
+        <tr><td>One relay stays ON in normal room light</td><td>Ambient <code>M_filt</code> slightly outside <code>[L, H]</code></td><td>Change <code>R2</code> from <code>4.7kΩ</code> to <code>5.6kΩ</code> or <code>6.8kΩ</code> to widen dead-band.</td></tr>
+        <tr><td>Motor spins too fast / overshoots</td><td><code>V_motor</code> slightly high</td><td>Add a 4th <code>1N4007</code> diode in series (<code>≈2.3V</code>).</td></tr>
+        <tr><td>Motor too weak to press <code>LXW-16</code></td><td><code>V_motor</code> too low or weak battery</td><td>Use <code>2× 1N4007</code> (<code>≈3.7V</code>) and recharge 2S Li-ion batteries (<code>≥7.4V</code>).</td></tr>
+        <tr><td>Relay drops out when motor starts</td><td>Battery below <code>7.0V</code> or loose wire</td><td>Recharge batteries; ensure <code>470µF</code> cap is securely connected on <code>+5V</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Viva / Professor Q&amp;A Cheat-Sheet:</strong><br/>
+      • <em>Why no Arduino?</em> Pure analog <strong>Window Comparator (LM393)</strong> gives zero-code, low-cost, fail-safe tracking.<br/>
+      • <em>Why <code>100kΩ</code> parallel resistors &amp; <code>2.2kΩ + 47µF</code>?</em> Prevents nighttime LDR mismatch drift and filters 100Hz classroom AC light flicker (<code>τ ≈ 0.1s</code>).<br/>
+      • <em>Why <code>LM7805</code> &amp; <code>3× 1N4007</code> diodes?</em> Keeps comparator thresholds &amp; 5V relays rock-steady as the 7.4V battery discharges, while silicon diode forward drop (<code>~2.1V</code>) slows the BO motor to prevent mechanical overshoot.
+    </div>
+  </div>
+
+  <div class="footer">
+    <span><strong>ZAN Tech</strong> — Analog Sun-Tracker Customer Documentation (Rev 1.0)</span>
+    <span>Tested &amp; Verified Hardware: LM7805 • LM393 • SRD-05VDC (Active-LOW) • LXW-16 • Yellow BO Motor</span>
+  </div>
+</div>
+</body>
+</html>
